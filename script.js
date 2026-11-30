@@ -6,6 +6,14 @@ const gameBoard = {
   ],
 };
 
+const playerOne = {
+  marker: "x",
+};
+
+const playerTwo = {
+  marker: "o",
+};
+
 function implementMarker(expression) {
   switch (expression) {
     case "element[0][0]":
@@ -35,15 +43,33 @@ function implementMarker(expression) {
     case "element[2][2]":
       gameBoard.array[2].splice(2, 1, "o");
       break;
+    case "element[0][0].x":
       gameBoard.array[0].splice(0, 1, "x");
+      break;
+    case "element[0][1].x":
       gameBoard.array[0].splice(1, 1, "x");
+      break;
+    case "element[0][2].x":
       gameBoard.array[0].splice(2, 1, "x");
+      break;
+    case "element[1][0].x":
       gameBoard.array[1].splice(0, 1, "x");
+      break;
+    case "element[1][1].x":
       gameBoard.array[1].splice(1, 1, "x");
+      break;
+    case "element[1][2].x":
       gameBoard.array[1].splice(2, 1, "x");
+      break;
+    case "element[2][0].x":
       gameBoard.array[2].splice(0, 1, "x");
+      break;
+    case "element[2][1].x":
       gameBoard.array[2].splice(1, 1, "x");
+      break;
+    case "element[2][2].x":
       gameBoard.array[2].splice(2, 1, "x");
+      break;
   }
 
   const verticalFirstX = gameBoard.array.every((element) => {
