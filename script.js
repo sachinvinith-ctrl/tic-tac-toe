@@ -6,15 +6,37 @@ const gameBoard = {
   ],
 };
 
-const playerOne = {
-  name: "nithish",
-  marker: "x",
-};
+const playerOne = {};
+const playerTwo = {};
 
-const playerTwo = {
-  name: "sachin",
-  marker: "o",
-};
+const captureMarkers = document.querySelector(".submit-button");
+captureMarkers.addEventListener("click", (event) => {
+  event.preventDefault();
+  const getPlayerOne = document.querySelector("#marker-name").value;
+  const getPlayerTwo = document.querySelector("#marker-name-two").value;
+  const getForm = document.querySelector(".form-element");
+  playerOne.marker = getPlayerOne;
+  playerTwo.marker = getPlayerTwo;
+  getForm.reset();
+  getForm.remove();
+
+  const createTicTacToe = document.querySelector(".tic-tac-toe-board");
+  const selectBody = document.querySelector("body");
+  selectBody.style.justifyContent = "center";
+  selectBody.style.alignItems = "center";
+  createTicTacToe.style.width = "100px";
+  createTicTacToe.style.height = "90px";
+  createTicTacToe.style.display = "flex";
+  createTicTacToe.style.flexWrap = "wrap";
+
+  for (let i = 0; i < 9; i++) {
+    const createDiv = document.createElement("div");
+    createDiv.style.width = "30px";
+    createDiv.style.height = "30px";
+    createDiv.style.border = "1px solid black";
+    createTicTacToe.appendChild(createDiv);
+  }
+});
 
 function implementMarker(className, playerObject) {
   switch (className) {
