@@ -8,6 +8,7 @@ const gameBoard = {
 
 const playerOne = {};
 const playerTwo = {};
+let counter = 0;
 
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
@@ -34,37 +35,47 @@ captureMarkers.addEventListener("click", (event) => {
     createDiv.style.width = "30px";
     createDiv.style.height = "30px";
     createDiv.style.border = "1px solid black";
+    createDiv.className = `element${i}`;
     createTicTacToe.appendChild(createDiv);
   }
+
+  createTicTacToe.addEventListener("click", (event) => {
+    counter++;
+    if (counter % 2 === 0) {
+      implementMarker(event.target.className, playerTwo);
+    } else {
+      implementMarker(event.target.className, playerOne);
+    }
+  });
 });
 
 function implementMarker(className, playerObject) {
   switch (className) {
-    case "element[0][0]":
+    case "element0":
       gameBoard.array[0].splice(0, 1, playerObject.marker);
       break;
-    case "element[0][1]":
+    case "element1":
       gameBoard.array[0].splice(1, 1, playerObject.marker);
       break;
-    case "element[0][2]":
+    case "element2":
       gameBoard.array[0].splice(2, 1, playerObject.marker);
       break;
-    case "element[1][0]":
+    case "element3":
       gameBoard.array[1].splice(0, 1, playerObject.marker);
       break;
-    case "element[1][1]":
+    case "element4":
       gameBoard.array[1].splice(1, 1, playerObject.marker);
       break;
-    case "element[1][2]":
+    case "element5":
       gameBoard.array[1].splice(2, 1, playerObject.marker);
       break;
-    case "element[2][0]":
+    case "element6":
       gameBoard.array[2].splice(0, 1, playerObject.marker);
       break;
-    case "element[2][1]":
+    case "element7":
       gameBoard.array[2].splice(1, 1, playerObject.marker);
       break;
-    case "element[2][2]":
+    case "element8":
       gameBoard.array[2].splice(2, 1, playerObject.marker);
       break;
   }
