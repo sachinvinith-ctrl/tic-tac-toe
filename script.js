@@ -15,38 +15,48 @@ captureMarkers.addEventListener("click", (event) => {
   event.preventDefault();
   const getPlayerOne = document.querySelector("#marker-name").value;
   const getPlayerTwo = document.querySelector("#marker-name-two").value;
-  const getForm = document.querySelector(".form-element");
-  playerOne.marker = getPlayerOne;
-  playerTwo.marker = getPlayerTwo;
-  getForm.reset();
-  getForm.remove();
 
-  const createTicTacToe = document.querySelector(".tic-tac-toe-board");
-  const selectBody = document.querySelector("body");
-  selectBody.style.justifyContent = "center";
-  selectBody.style.alignItems = "center";
-  createTicTacToe.style.width = "100px";
-  createTicTacToe.style.height = "90px";
-  createTicTacToe.style.display = "flex";
-  createTicTacToe.style.flexWrap = "wrap";
+  if (getPlayerOne !== "x" && getPlayerOne !== "o") {
+    alert("Enter a valid marker for player one!");
+  } else if (getPlayerTwo !== "x" && getPlayerTwo !== "o") {
+    alert("Enter a valid marker for player two!");
+  } else if (getPlayerOne === "x" && getPlayerTwo === "x") {
+    alert("Two players cannot have the same marker!");
+  } else if (getPlayerOne === "o" && getPlayerTwo === "o") {
+    alert("Two players cannot have the same marker!");
+  } else {
+    const getForm = document.querySelector(".form-element");
+    playerOne.marker = getPlayerOne;
+    playerTwo.marker = getPlayerTwo;
+    getForm.remove();
 
-  for (let i = 0; i < 9; i++) {
-    const createDiv = document.createElement("div");
-    createDiv.style.width = "30px";
-    createDiv.style.height = "30px";
-    createDiv.style.border = "1px solid black";
-    createDiv.className = `element${i}`;
-    createTicTacToe.appendChild(createDiv);
-  }
+    const createTicTacToe = document.querySelector(".tic-tac-toe-board");
+    const selectBody = document.querySelector("body");
+    selectBody.style.justifyContent = "center";
+    selectBody.style.alignItems = "center";
+    createTicTacToe.style.width = "100px";
+    createTicTacToe.style.height = "90px";
+    createTicTacToe.style.display = "flex";
+    createTicTacToe.style.flexWrap = "wrap";
 
-  createTicTacToe.addEventListener("click", (event) => {
-    counter++;
-    if (counter % 2 === 0) {
-      implementMarker(event.target.className, playerTwo);
-    } else {
-      implementMarker(event.target.className, playerOne);
+    for (let i = 0; i < 9; i++) {
+      const createDiv = document.createElement("div");
+      createDiv.style.width = "30px";
+      createDiv.style.height = "30px";
+      createDiv.style.border = "1px solid black";
+      createDiv.className = `element${i}`;
+      createTicTacToe.appendChild(createDiv);
     }
-  });
+
+    createTicTacToe.addEventListener("click", (event) => {
+      counter++;
+      if (counter % 2 === 0) {
+        implementMarker(event.target.className, playerTwo);
+      } else {
+        implementMarker(event.target.className, playerOne);
+      }
+    });
+  }
 });
 
 function implementMarker(className, playerObject) {
