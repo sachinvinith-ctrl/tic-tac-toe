@@ -10,6 +10,18 @@ const playerOne = {};
 const playerTwo = {};
 let counter = 0;
 
+function gameOver() {
+  gameBoard.array = [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0],
+  ];
+
+  console.log("game over");
+  console.log("click on the gameboard to play again");
+  console.log("reload the browser to choose markers again");
+}
+
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
   event.preventDefault();
@@ -52,12 +64,21 @@ captureMarkers.addEventListener("click", (event) => {
       counter++;
       if (counter % 2 === 0) {
         implementMarker(event.target.className, playerTwo);
+        displayMarker(event.target.className, playerTwo.marker);
       } else {
         implementMarker(event.target.className, playerOne);
       }
     });
   }
 });
+
+function displayMarker(className, playerMarker) {
+  switch (className) {
+    case "element0":
+      const getBox = document.querySelector(`.${className}`);
+      getBox.textContent = playerMarker;
+  }
+}
 
 function implementMarker(className, playerObject) {
   switch (className) {
@@ -120,35 +141,43 @@ function implementMarker(className, playerObject) {
 
   if (firstRowO || secondRowO || thirdRowO) {
     console.log("o wins");
+    gameOver();
   } else if (
     gameBoard.array[0][0] === "o" &&
     gameBoard.array[1][1] === "o" &&
     gameBoard.array[2][2] === "o"
   ) {
     console.log("o wins");
+    gameOver();
   } else if (
     gameBoard.array[0][2] === "o" &&
     gameBoard.array[1][1] === "o" &&
     gameBoard.array[2][0] === "o"
   ) {
     console.log("o wins");
+    gameOver();
   } else if (verticalFirstO || verticalSecondO || verticalThirdO) {
     console.log("o wins");
+    gameOver();
   } else if (firstRowX || secondRowX || thirdRowX) {
     console.log("x wins");
+    gameOver();
   } else if (
     gameBoard.array[0][0] === "x" &&
     gameBoard.array[1][1] === "x" &&
     gameBoard.array[2][2] === "x"
   ) {
     console.log("x wins");
+    gameOver();
   } else if (
     gameBoard.array[0][2] === "x" &&
     gameBoard.array[1][1] === "x" &&
     gameBoard.array[2][0] === "x"
   ) {
     console.log("x wins");
+    gameOver();
   } else if (verticalFirstX || verticalSecondX || verticalThirdX) {
     console.log("x wins");
+    gameOver();
   }
 }
