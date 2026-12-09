@@ -22,6 +22,8 @@ function gameOver() {
   console.log("reload the browser to choose markers again");
 }
 
+function checkTie() {}
+
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
   event.preventDefault();
@@ -67,6 +69,7 @@ captureMarkers.addEventListener("click", (event) => {
         displayMarker(event.target.className, playerTwo.marker);
       } else {
         implementMarker(event.target.className, playerOne);
+        displayMarker(event.target.className, playerOne.marker);
       }
     });
   }
@@ -75,8 +78,48 @@ captureMarkers.addEventListener("click", (event) => {
 function displayMarker(className, playerMarker) {
   switch (className) {
     case "element0":
-      const getBox = document.querySelector(`.${className}`);
-      getBox.textContent = playerMarker;
+      const getBox0 = document.querySelector(`.${className}`);
+      getBox0.textContent = playerMarker;
+      break;
+
+    case "element1":
+      const getBox1 = document.querySelector(`.${className}`);
+      getBox1.textContent = playerMarker;
+      break;
+
+    case "element2":
+      const getBox2 = document.querySelector(`.${className}`);
+      getBox2.textContent = playerMarker;
+      break;
+
+    case "element3":
+      const getBox3 = document.querySelector(`.${className}`);
+      getBox3.textContent = playerMarker;
+      break;
+
+    case "element4":
+      const getBox4 = document.querySelector(`.${className}`);
+      getBox4.textContent = playerMarker;
+      break;
+
+    case "element5":
+      const getBox5 = document.querySelector(`.${className}`);
+      getBox5.textContent = playerMarker;
+      break;
+
+    case "element6":
+      const getBox6 = document.querySelector(`.${className}`);
+      getBox6.textContent = playerMarker;
+      break;
+
+    case "element7":
+      const getBox7 = document.querySelector(`.${className}`);
+      getBox7.textContent = playerMarker;
+      break;
+
+    case "element8":
+      const getBox8 = document.querySelector(`.${className}`);
+      getBox8.textContent = playerMarker;
   }
 }
 
