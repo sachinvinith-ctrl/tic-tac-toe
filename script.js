@@ -227,5 +227,11 @@ function implementMarker(className, playerObject) {
   } else if (verticalFirstX || verticalSecondX || verticalThirdX) {
     console.log("x wins");
     gameOver();
+  } else if (
+    gameBoard.array.every((element) => {
+      return element[0] !== 0 && element[1] !== 0 && element[2] !== 0;
+    })
+  ) {
+    console.log("tie");
   }
 }
