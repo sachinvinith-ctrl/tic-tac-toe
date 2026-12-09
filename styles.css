@@ -10,3 +10,9 @@ body {
   flex-direction: column;
   justify-content: center;
 }
+
+.tic-tac-toe-board div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
