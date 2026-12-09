@@ -17,6 +17,11 @@ function gameOver() {
     [0, 0, 0],
   ];
 
+  const selectTicTacToe = document.querySelector(".tic-tac-toe-board");
+  const selectDiv = selectTicTacToe.querySelectorAll("div");
+  selectDiv.forEach((element) => {
+    element.textContent = "";
+  });
   console.log("game over");
   console.log("click on the gameboard to play again");
   console.log("reload the browser to choose markers again");
