@@ -68,13 +68,17 @@ captureMarkers.addEventListener("click", (event) => {
     }
 
     createTicTacToe.addEventListener("click", (event) => {
-      counter++;
-      if (counter % 2 === 0) {
-        implementMarker(event.target.className, playerTwo);
-        displayMarker(event.target.className, playerTwo.marker);
-      } else {
-        implementMarker(event.target.className, playerOne);
-        displayMarker(event.target.className, playerOne.marker);
+      if (event.target.textContent === "") {
+        counter++;
+        if (counter % 2 === 0) {
+          implementMarker(event.target.className, playerTwo);
+          displayMarker(event.target.className, playerTwo.marker);
+        } else {
+          implementMarker(event.target.className, playerOne);
+          displayMarker(event.target.className, playerOne.marker);
+        }
+      } else if (event.target.textContent.length === 1) {
+        alert("You cannot enter a marker on an existing one");
       }
     });
   }
