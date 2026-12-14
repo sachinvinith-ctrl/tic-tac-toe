@@ -9,6 +9,7 @@ const gameBoard = {
 const playerOne = {};
 const playerTwo = {};
 let counter = 0;
+let isTheGameOver;
 
 function gameOver() {
   gameBoard.array = [
@@ -17,17 +18,11 @@ function gameOver() {
     [0, 0, 0],
   ];
 
-  const selectTicTacToe = document.querySelector(".tic-tac-toe-board");
-  const selectDiv = selectTicTacToe.querySelectorAll("div");
-  selectDiv.forEach((element) => {
-    element.textContent = "";
-  });
+  isTheGameOver = true;
   console.log("game over");
   console.log("click on the gameboard to play again");
   console.log("reload the browser to choose markers again");
 }
-
-function checkTie() {}
 
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
@@ -67,8 +62,10 @@ captureMarkers.addEventListener("click", (event) => {
       createTicTacToe.appendChild(createDiv);
     }
 
+    isTheGameOver = false;
+
     createTicTacToe.addEventListener("click", (event) => {
-      if (event.target.textContent === "") {
+      if (event.target.textContent === "" && isTheGameOver === false) {
         counter++;
         if (counter % 2 === 0) {
           implementMarker(event.target.className, playerTwo);
@@ -236,6 +233,7 @@ function implementMarker(className, playerObject) {
       return element[0] !== 0 && element[1] !== 0 && element[2] !== 0;
     })
   ) {
-    console.log("tie");
+    console.log("Tie");
+    gameOver();
   }
 }
