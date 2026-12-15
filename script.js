@@ -11,7 +11,7 @@ const playerTwo = {};
 let counter = 0;
 let isTheGameOver;
 
-function gameOver() {
+function gameOver(winner) {
   gameBoard.array = [
     [0, 0, 0],
     [0, 0, 0],
@@ -26,6 +26,10 @@ function gameOver() {
   createReplayButton.textContent = "Replay";
   const selectBody = document.querySelector("body");
   selectBody.appendChild(createReplayButton);
+
+  const announceWinner = document.createElement("p");
+  announceWinner.textContent = winner;
+  selectBody.appendChild(announceWinner);
 }
 
 const captureMarkers = document.querySelector(".submit-button");
@@ -195,50 +199,50 @@ function implementMarker(className, playerObject) {
 
   if (firstRowO || secondRowO || thirdRowO) {
     console.log("o wins");
-    gameOver();
+    gameOver("o wins!");
   } else if (
     gameBoard.array[0][0] === "o" &&
     gameBoard.array[1][1] === "o" &&
     gameBoard.array[2][2] === "o"
   ) {
     console.log("o wins");
-    gameOver();
+    gameOver("o wins!");
   } else if (
     gameBoard.array[0][2] === "o" &&
     gameBoard.array[1][1] === "o" &&
     gameBoard.array[2][0] === "o"
   ) {
     console.log("o wins");
-    gameOver();
+    gameOver("o wins!");
   } else if (verticalFirstO || verticalSecondO || verticalThirdO) {
     console.log("o wins");
-    gameOver();
+    gameOver("o wins!");
   } else if (firstRowX || secondRowX || thirdRowX) {
     console.log("x wins");
-    gameOver();
+    gameOver("x wins");
   } else if (
     gameBoard.array[0][0] === "x" &&
     gameBoard.array[1][1] === "x" &&
     gameBoard.array[2][2] === "x"
   ) {
     console.log("x wins");
-    gameOver();
+    gameOver("x wins");
   } else if (
     gameBoard.array[0][2] === "x" &&
     gameBoard.array[1][1] === "x" &&
     gameBoard.array[2][0] === "x"
   ) {
     console.log("x wins");
-    gameOver();
+    gameOver("x wins");
   } else if (verticalFirstX || verticalSecondX || verticalThirdX) {
     console.log("x wins");
-    gameOver();
+    gameOver("x wins");
   } else if (
     gameBoard.array.every((element) => {
       return element[0] !== 0 && element[1] !== 0 && element[2] !== 0;
     })
   ) {
     console.log("Tie");
-    gameOver();
+    gameOver("Tie");
   }
 }
