@@ -6,8 +6,10 @@ const gameBoard = {
   ],
 };
 
-const playerOne = {};
-const playerTwo = {};
+function createPlayer(marker) {
+  return { marker };
+}
+
 let counter = 0;
 let isTheGameOver;
 
@@ -17,12 +19,12 @@ function gameOver(winner) {
     [0, 0, 0],
     [0, 0, 0],
   ];
-
   isTheGameOver = true;
   const createReplayButton = document.createElement("button");
   createReplayButton.addEventListener("click", () => {
     location.reload();
   });
+
   createReplayButton.textContent = "Replay";
   const selectBody = document.querySelector("body");
   selectBody.appendChild(createReplayButton);
@@ -48,6 +50,8 @@ captureMarkers.addEventListener("click", (event) => {
     alert("Two players cannot have the same marker!");
   } else {
     const getForm = document.querySelector(".form-element");
+    const playerOne = createPlayer(getPlayerOne);
+    const playerTwo = createPlayer(getPlayerTwo);
     playerOne.marker = getPlayerOne;
     playerTwo.marker = getPlayerTwo;
     getForm.remove();
@@ -72,7 +76,6 @@ captureMarkers.addEventListener("click", (event) => {
     }
 
     isTheGameOver = false;
-
     createTicTacToe.addEventListener("click", (event) => {
       if (event.target.textContent === "" && isTheGameOver === false) {
         counter++;
