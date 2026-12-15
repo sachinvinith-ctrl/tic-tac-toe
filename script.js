@@ -19,15 +19,19 @@ function gameOver() {
   ];
 
   isTheGameOver = true;
-  console.log("game over");
-  console.log("click on the gameboard to play again");
-  console.log("reload the browser to choose markers again");
+  const createReplayButton = document.createElement("button");
+  createReplayButton.addEventListener("click", () => {
+    location.reload();
+  });
+  createReplayButton.textContent = "Replay";
+  const selectBody = document.querySelector("body");
+  selectBody.appendChild(createReplayButton);
 }
 
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
   event.preventDefault();
-  const getPlayerOne = document.querySelector("#marker-name").value;
+  const getPlayerOne = document.querySelector("#marker-name-one").value;
   const getPlayerTwo = document.querySelector("#marker-name-two").value;
 
   if (getPlayerOne !== "x" && getPlayerOne !== "o") {
@@ -48,6 +52,7 @@ captureMarkers.addEventListener("click", (event) => {
     const selectBody = document.querySelector("body");
     selectBody.style.justifyContent = "center";
     selectBody.style.alignItems = "center";
+    selectBody.style.flexDirection = "column";
     createTicTacToe.style.width = "100px";
     createTicTacToe.style.height = "90px";
     createTicTacToe.style.display = "flex";
