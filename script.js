@@ -1,19 +1,20 @@
-const gameBoard = {
-  array: [
-    [0, 0, 0],
-    [0, 0, 0],
-    [0, 0, 0],
-  ],
-};
-
 function createPlayer(marker) {
   return { marker };
 }
 
-let counter = 0;
+const gameBoard = (() => {
+  const array = [
+    [0, 0, 0],
+    [0, 0, 0],
+    [0, 0, 0],
+  ];
+
+  return { array };
+})();
+
 let isTheGameOver;
 
-function gameOver(winner) {
+const gameOver = (winner) => {
   gameBoard.array = [
     [0, 0, 0],
     [0, 0, 0],
@@ -32,11 +33,12 @@ function gameOver(winner) {
   const announceWinner = document.createElement("p");
   announceWinner.textContent = winner;
   selectBody.appendChild(announceWinner);
-}
+};
 
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
   event.preventDefault();
+
   const getPlayerOne = document.querySelector("#marker-name-one").value;
   const getPlayerTwo = document.querySelector("#marker-name-two").value;
 
@@ -75,6 +77,7 @@ captureMarkers.addEventListener("click", (event) => {
       createTicTacToe.appendChild(createDiv);
     }
 
+    let counter = 0;
     isTheGameOver = false;
     createTicTacToe.addEventListener("click", (event) => {
       if (event.target.textContent === "" && isTheGameOver === false) {
@@ -93,85 +96,48 @@ captureMarkers.addEventListener("click", (event) => {
   }
 });
 
-function displayMarker(className, playerMarker) {
-  switch (className) {
-    case "element0":
-      const getBox0 = document.querySelector(`.${className}`);
-      getBox0.textContent = playerMarker;
-      break;
-
-    case "element1":
-      const getBox1 = document.querySelector(`.${className}`);
-      getBox1.textContent = playerMarker;
-      break;
-
-    case "element2":
-      const getBox2 = document.querySelector(`.${className}`);
-      getBox2.textContent = playerMarker;
-      break;
-
-    case "element3":
-      const getBox3 = document.querySelector(`.${className}`);
-      getBox3.textContent = playerMarker;
-      break;
-
-    case "element4":
-      const getBox4 = document.querySelector(`.${className}`);
-      getBox4.textContent = playerMarker;
-      break;
-
-    case "element5":
-      const getBox5 = document.querySelector(`.${className}`);
-      getBox5.textContent = playerMarker;
-      break;
-
-    case "element6":
-      const getBox6 = document.querySelector(`.${className}`);
-      getBox6.textContent = playerMarker;
-      break;
-
-    case "element7":
-      const getBox7 = document.querySelector(`.${className}`);
-      getBox7.textContent = playerMarker;
-      break;
-
-    case "element8":
-      const getBox8 = document.querySelector(`.${className}`);
-      getBox8.textContent = playerMarker;
-  }
-}
-
-function implementMarker(className, playerObject) {
+const implementMarker = (className, playerObject) => {
   switch (className) {
     case "element0":
       gameBoard.array[0].splice(0, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element1":
       gameBoard.array[0].splice(1, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element2":
       gameBoard.array[0].splice(2, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element3":
       gameBoard.array[1].splice(0, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element4":
       gameBoard.array[1].splice(1, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element5":
       gameBoard.array[1].splice(2, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element6":
       gameBoard.array[2].splice(0, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element7":
       gameBoard.array[2].splice(1, 1, playerObject.marker);
+      checkWinner();
       break;
     case "element8":
       gameBoard.array[2].splice(2, 1, playerObject.marker);
+      checkWinner();
       break;
   }
+};
 
+function checkWinner() {
   const verticalFirstX = gameBoard.array.every((element) => {
     return element[0] === "x";
   });
@@ -247,5 +213,53 @@ function implementMarker(className, playerObject) {
   ) {
     console.log("Tie");
     gameOver("Tie");
+  }
+}
+
+function displayMarker(className, playerMarker) {
+  switch (className) {
+    case "element0":
+      const getBox0 = document.querySelector(`.${className}`);
+      getBox0.textContent = playerMarker;
+      break;
+
+    case "element1":
+      const getBox1 = document.querySelector(`.${className}`);
+      getBox1.textContent = playerMarker;
+      break;
+
+    case "element2":
+      const getBox2 = document.querySelector(`.${className}`);
+      getBox2.textContent = playerMarker;
+      break;
+
+    case "element3":
+      const getBox3 = document.querySelector(`.${className}`);
+      getBox3.textContent = playerMarker;
+      break;
+
+    case "element4":
+      const getBox4 = document.querySelector(`.${className}`);
+      getBox4.textContent = playerMarker;
+      break;
+
+    case "element5":
+      const getBox5 = document.querySelector(`.${className}`);
+      getBox5.textContent = playerMarker;
+      break;
+
+    case "element6":
+      const getBox6 = document.querySelector(`.${className}`);
+      getBox6.textContent = playerMarker;
+      break;
+
+    case "element7":
+      const getBox7 = document.querySelector(`.${className}`);
+      getBox7.textContent = playerMarker;
+      break;
+
+    case "element8":
+      const getBox8 = document.querySelector(`.${className}`);
+      getBox8.textContent = playerMarker;
   }
 }
