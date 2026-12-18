@@ -1,39 +1,163 @@
+function gamePlay() {
+  const gameBoard = (() => {
+    const array = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+    ];
+
+    return { array };
+  })();
+
+  function checkWinner() {
+    const verticalFirstX = gameBoard.array.every((element) => {
+      return element[0] === "x";
+    });
+    const verticalSecondX = gameBoard.array.every((element) => {
+      return element[1] === "x";
+    });
+    const verticalThirdX = gameBoard.array.every((element) => {
+      return element[2] === "x";
+    });
+
+    const verticalFirstO = gameBoard.array.every((element) => {
+      return element[0] === "o";
+    });
+    const verticalSecondO = gameBoard.array.every((element) => {
+      return element[1] === "o";
+    });
+    const verticalThirdO = gameBoard.array.every((element) => {
+      return element[2] === "o";
+    });
+
+    const firstRowX = gameBoard.array[0].every((element) => element === "x");
+    const secondRowX = gameBoard.array[1].every((element) => element === "x");
+    const thirdRowX = gameBoard.array[2].every((element) => element === "x");
+
+    const firstRowO = gameBoard.array[0].every((element) => element === "o");
+    const secondRowO = gameBoard.array[1].every((element) => element === "o");
+    const thirdRowO = gameBoard.array[2].every((element) => element === "o");
+
+    if (firstRowO || secondRowO || thirdRowO) {
+      console.log("o wins");
+      gameOver("o wins!");
+    } else if (
+      gameBoard.array[0][0] === "o" &&
+      gameBoard.array[1][1] === "o" &&
+      gameBoard.array[2][2] === "o"
+    ) {
+      console.log("o wins");
+      gameOver("o wins!");
+    } else if (
+      gameBoard.array[0][2] === "o" &&
+      gameBoard.array[1][1] === "o" &&
+      gameBoard.array[2][0] === "o"
+    ) {
+      console.log("o wins");
+      gameOver("o wins!");
+    } else if (verticalFirstO || verticalSecondO || verticalThirdO) {
+      console.log("o wins");
+      gameOver("o wins!");
+    } else if (firstRowX || secondRowX || thirdRowX) {
+      console.log("x wins");
+      gameOver("x wins");
+    } else if (
+      gameBoard.array[0][0] === "x" &&
+      gameBoard.array[1][1] === "x" &&
+      gameBoard.array[2][2] === "x"
+    ) {
+      console.log("x wins");
+      gameOver("x wins");
+    } else if (
+      gameBoard.array[0][2] === "x" &&
+      gameBoard.array[1][1] === "x" &&
+      gameBoard.array[2][0] === "x"
+    ) {
+      console.log("x wins");
+      gameOver("x wins");
+    } else if (verticalFirstX || verticalSecondX || verticalThirdX) {
+      console.log("x wins");
+      gameOver("x wins");
+    } else if (
+      gameBoard.array.every((element) => {
+        return element[0] !== 0 && element[1] !== 0 && element[2] !== 0;
+      })
+    ) {
+      console.log("Tie");
+      gameOver("Tie");
+    }
+  }
+
+  let isTheGameOver;
+
+  const gameOver = (winner) => {
+    gameBoard.array = [
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+    ];
+    isTheGameOver = true;
+    const createReplayButton = document.createElement("button");
+    createReplayButton.addEventListener("click", () => {
+      location.reload();
+    });
+
+    createReplayButton.textContent = "Replay";
+    const selectBody = document.querySelector("body");
+    selectBody.appendChild(createReplayButton);
+
+    const announceWinner = document.createElement("p");
+    announceWinner.textContent = winner;
+    selectBody.appendChild(announceWinner);
+  };
+
+  return function implementMarker(className, playerObject) {
+    switch (className) {
+      case "element0":
+        gameBoard.array[0].splice(0, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element1":
+        gameBoard.array[0].splice(1, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element2":
+        gameBoard.array[0].splice(2, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element3":
+        gameBoard.array[1].splice(0, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element4":
+        gameBoard.array[1].splice(1, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element5":
+        gameBoard.array[1].splice(2, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element6":
+        gameBoard.array[2].splice(0, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element7":
+        gameBoard.array[2].splice(1, 1, playerObject.marker);
+        checkWinner();
+        break;
+      case "element8":
+        gameBoard.array[2].splice(2, 1, playerObject.marker);
+        checkWinner();
+        break;
+    }
+  };
+}
+
+const controlGame = gamePlay();
+
 function createPlayer(marker) {
   return { marker };
 }
-
-const gameBoard = (() => {
-  const array = [
-    [0, 0, 0],
-    [0, 0, 0],
-    [0, 0, 0],
-  ];
-
-  return { array };
-})();
-
-let isTheGameOver;
-
-const gameOver = (winner) => {
-  gameBoard.array = [
-    [0, 0, 0],
-    [0, 0, 0],
-    [0, 0, 0],
-  ];
-  isTheGameOver = true;
-  const createReplayButton = document.createElement("button");
-  createReplayButton.addEventListener("click", () => {
-    location.reload();
-  });
-
-  createReplayButton.textContent = "Replay";
-  const selectBody = document.querySelector("body");
-  selectBody.appendChild(createReplayButton);
-
-  const announceWinner = document.createElement("p");
-  announceWinner.textContent = winner;
-  selectBody.appendChild(announceWinner);
-};
 
 const captureMarkers = document.querySelector(".submit-button");
 captureMarkers.addEventListener("click", (event) => {
@@ -83,10 +207,10 @@ captureMarkers.addEventListener("click", (event) => {
       if (event.target.textContent === "" && isTheGameOver === false) {
         counter++;
         if (counter % 2 === 0) {
-          implementMarker(event.target.className, playerTwo);
+          controlGame(event.target.className, playerTwo);
           displayMarker(event.target.className, playerTwo.marker);
         } else {
-          implementMarker(event.target.className, playerOne);
+          controlGame(event.target.className, playerOne);
           displayMarker(event.target.className, playerOne.marker);
         }
       } else if (event.target.textContent.length === 1) {
@@ -95,126 +219,6 @@ captureMarkers.addEventListener("click", (event) => {
     });
   }
 });
-
-const implementMarker = (className, playerObject) => {
-  switch (className) {
-    case "element0":
-      gameBoard.array[0].splice(0, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element1":
-      gameBoard.array[0].splice(1, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element2":
-      gameBoard.array[0].splice(2, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element3":
-      gameBoard.array[1].splice(0, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element4":
-      gameBoard.array[1].splice(1, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element5":
-      gameBoard.array[1].splice(2, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element6":
-      gameBoard.array[2].splice(0, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element7":
-      gameBoard.array[2].splice(1, 1, playerObject.marker);
-      checkWinner();
-      break;
-    case "element8":
-      gameBoard.array[2].splice(2, 1, playerObject.marker);
-      checkWinner();
-      break;
-  }
-};
-
-function checkWinner() {
-  const verticalFirstX = gameBoard.array.every((element) => {
-    return element[0] === "x";
-  });
-  const verticalSecondX = gameBoard.array.every((element) => {
-    return element[1] === "x";
-  });
-  const verticalThirdX = gameBoard.array.every((element) => {
-    return element[2] === "x";
-  });
-
-  const verticalFirstO = gameBoard.array.every((element) => {
-    return element[0] === "o";
-  });
-  const verticalSecondO = gameBoard.array.every((element) => {
-    return element[1] === "o";
-  });
-  const verticalThirdO = gameBoard.array.every((element) => {
-    return element[2] === "o";
-  });
-
-  const firstRowX = gameBoard.array[0].every((element) => element === "x");
-  const secondRowX = gameBoard.array[1].every((element) => element === "x");
-  const thirdRowX = gameBoard.array[2].every((element) => element === "x");
-
-  const firstRowO = gameBoard.array[0].every((element) => element === "o");
-  const secondRowO = gameBoard.array[1].every((element) => element === "o");
-  const thirdRowO = gameBoard.array[2].every((element) => element === "o");
-
-  if (firstRowO || secondRowO || thirdRowO) {
-    console.log("o wins");
-    gameOver("o wins!");
-  } else if (
-    gameBoard.array[0][0] === "o" &&
-    gameBoard.array[1][1] === "o" &&
-    gameBoard.array[2][2] === "o"
-  ) {
-    console.log("o wins");
-    gameOver("o wins!");
-  } else if (
-    gameBoard.array[0][2] === "o" &&
-    gameBoard.array[1][1] === "o" &&
-    gameBoard.array[2][0] === "o"
-  ) {
-    console.log("o wins");
-    gameOver("o wins!");
-  } else if (verticalFirstO || verticalSecondO || verticalThirdO) {
-    console.log("o wins");
-    gameOver("o wins!");
-  } else if (firstRowX || secondRowX || thirdRowX) {
-    console.log("x wins");
-    gameOver("x wins");
-  } else if (
-    gameBoard.array[0][0] === "x" &&
-    gameBoard.array[1][1] === "x" &&
-    gameBoard.array[2][2] === "x"
-  ) {
-    console.log("x wins");
-    gameOver("x wins");
-  } else if (
-    gameBoard.array[0][2] === "x" &&
-    gameBoard.array[1][1] === "x" &&
-    gameBoard.array[2][0] === "x"
-  ) {
-    console.log("x wins");
-    gameOver("x wins");
-  } else if (verticalFirstX || verticalSecondX || verticalThirdX) {
-    console.log("x wins");
-    gameOver("x wins");
-  } else if (
-    gameBoard.array.every((element) => {
-      return element[0] !== 0 && element[1] !== 0 && element[2] !== 0;
-    })
-  ) {
-    console.log("Tie");
-    gameOver("Tie");
-  }
-}
 
 function displayMarker(className, playerMarker) {
   switch (className) {
